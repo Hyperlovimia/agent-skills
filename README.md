@@ -143,6 +143,54 @@ fsutil hardlink list $dst
 > - 文件中的具体模型名称、推理强度设置以及“遵循仓库 `协作流程`”等约定，请**按自己使用的模型与仓库规范按需替换**。
 > - `AGENTS.md` 不会随 CC Switch 的 Skills 仓库自动同步，后续如有改动需要**自行更新**。
 
+<details>
+<summary>已知问题：T3 Code 下 Gemini 内置子代理写文件 / 执行命令 60s 权限超时（#39029）与临时解法</summary>
+
+- **现象与原因**：在 T3 Code 的 **Full access** 模式下，使用 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 派发 Antigravity 内置子代理（`invoke_subagent`）执行 `write_file`、`run_command`、跨工作区读取或调用 MCP 时，可能因后台子代理的审批请求未转发到 T3 Code，等待 60 秒后报 `timed out waiting for user response after 60s`。该问题为 T3 Code 已知上游 Bug（[pingdotgg/t3code#39029](https://github.com/pingdotgg/t3code/issues/39029)，修复 PR [pingdotgg/t3code#40447](https://github.com/pingdotgg/t3code/pull/40447) 尚未合并）。
+- **临时解法（仅建议可控开发环境使用）**：打开 T3 Code 托管的 Antigravity Profile 配置文件（不要改全局 `~/.gemini/antigravity-cli/settings.json`）：
+  - Windows：`%USERPROFILE%\.t3\userdata\providers\antigravity\<hash>\config\config.json`
+  - macOS / Linux：`~/.t3/userdata/providers/antigravity/<hash>/config/config.json`
+
+  保留原有字段（如 `plugins`），在顶层补充 `userSettings` 后**重启 T3 Code**（Antigravity 中 `Deny > Ask > Allow` 始终生效，可配合 `deny` 拦住高危操作；Windows PowerShell/CMD 命令规则需使用 `regex:` 前缀）：
+
+  ```json
+  {
+    "plugins": {
+      "swarm": {
+        "enabled": true
+      }
+    },
+    "userSettings": {
+      "permissionPreset": "AGENT_PERMISSION_PRESET_TURBO",
+      "autoExecutionPolicy": "CASCADE_COMMANDS_AUTO_EXECUTION_EAGER",
+      "globalPermissionGrants": {
+        "allow": [
+          "command(*)",
+          "read_file(*)",
+          "write_file(*)",
+          "read_url(*)",
+          "execute_url(*)",
+          "mcp(*)"
+        ],
+        "deny": [
+          "command(rm -rf)",
+          "command(regex:(^|[;&|]\\s*)rm\\s+.*-[a-zA-Z]*[rf])",
+          "command(regex:(^|[;&|]\\s*)(Remove-Item|ri|del|rm)\\s+.*-(Recurse|Force))",
+          "command(regex:(^|[;&|]\\s*)(rd|rmdir)\\s+/[sqSQ])",
+          "command(regex:(^|[;&|]\\s*)git\\s+(reset\\s+--hard|clean\\s+-[a-zA-Z]*f|push\\s+.*--force))",
+          "command(regex:(^|[;&|]\\s*)(format|diskpart|shutdown|Stop-Computer|Restart-Computer)\\b)",
+          "write_file(.git/)",
+          "write_file(/Users/<your-username>/.ssh)"
+        ]
+      }
+    }
+  }
+  ```
+
+- **注意**：上述 `allow` 会对该 Antigravity Profile 下的所有线程生效（含 Supervised 模式）；待 T3 Code 合并 `#40447` 并更新后，删除 `allow` 段即可恢复默认行为。
+
+</details>
+
 ## 仓库结构
 
 ```text
