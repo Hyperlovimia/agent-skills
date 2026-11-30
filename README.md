@@ -112,7 +112,32 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 ### 使用方式
 
 - **通过 CC Switch 配置**：打开 CC Switch，进入 **提示词** 对应客户端页面，新建或编辑预设，将对应 `AGENTS.md` 内容复制粘贴进去并启用。
-- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`（Gemini 用户按自身订阅档位二选一复制为 `AGENTS.md` 即可）。
+- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`（Gemini 用户按自身订阅档位二选一复制为 `AGENTS.md` 即可）（Gemini 必须同时保存在 `~/.gemini/AGENTS.md` 或创建一个硬链接）。
+
+#### T3 Code Bug 说明
+
+T3 Code 只从 `~/.gemini/` 根目录读取 `AGENTS.md` 和 `GEMINI.md`，**不会读取 `~/.gemini/config/AGENTS.md`**。
+
+##### 解决方法
+
+在 .gemini/ 为 AGENTS.md 创建**硬链接**。
+
+```powershell
+$src = "$env:USERPROFILE\.gemini\config\AGENTS.md"
+$dst = "$env:USERPROFILE\.gemini\AGENTS.md"
+
+if (-not (Test-Path $src)) {
+    throw "源文件不存在: $src"
+}
+if (Test-Path $dst) {
+    throw "目标路径已存在: $dst"
+}
+
+New-Item -ItemType HardLink -Path $dst -Target $src | Out-Null
+
+# 验证硬链接是否指向同一文件
+fsutil hardlink list $dst
+```
 
 > **提示**：
 > - 文件中的具体模型名称、推理强度设置以及“遵循仓库 `协作流程`”等约定，请**按自己使用的模型与仓库规范按需替换**。
