@@ -51,10 +51,12 @@
 ### 3. 调研要对抗审查，怎么不污染秘书？
 碰到工程调研、架构选型这类需要双模型核对口径的活。可以保持扁平两层不动，按任务性质用**异构 PM**——写代码跑实验派给 GPT，调研定方案直接派给 Gemini 当项目经理，再让它在自己线程里挂上依赖技能 `$t3-adversarial`、请 GPT 当挑刺子代理。唇枪舌剑全消化在 PM 内部，秘书干干净净只收「推荐方案 + 共同见解 + 核心分歧点」。
 
-### 4. 只恨财力不足😭
-我的 Gemini 只有一个 20$ 的订阅，GPT 是 100$ 的 Pro，**“Gemini 额度限制只有 GPT 的 1/10”**，调研决策型 PM 根本经不起 Gemini 事事亲力亲为，更不能让它狂调同样烧 Gemini 额度的内置子代理。
+### 4. ~~只恨财力不足😭~~ （已升级 Ultra 😋）
+最初我的 Gemini 只有一个 20$ 的 Pro 订阅，GPT 是 100$ 的 Pro，**“Gemini 额度限制只有 GPT 的 1/10”**，调研决策型 PM 根本经不起 Gemini 事事亲力亲为，更不能让它狂调同样烧 Gemini 额度的内置子代理。
 
-于是补了 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 分工：**“调研时的一些搜寻、检索、整理等繁杂的内容，以及其他不涉及决策、取舍的内容，交给 GPT 子代理完成”**。为了避免干扰 Gemini 发挥其积极性，日常 GPT 子代理只准当力工😆，**绝不把疑难诊断和方案取舍也交给GPT**。主方案成形后再走 `$t3-adversarial` 对抗性审查。
+于是最初补了省额度外包版 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)：**“调研时的一些搜寻、检索、整理等繁杂的内容，以及其他不涉及决策、取舍的内容，交给 GPT 子代理完成”**。为了避免干扰 Gemini 发挥其积极性，日常 GPT 子代理只准当力工😆，**不把疑难诊断和方案取舍也交给GPT**。主方案成形后再走 `$t3-adversarial` 对抗性审查。
+
+后来 Gemini 升级到 Ultra 10x、额度充足后，主力 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 改回了**优先使用 Antigravity 内置子代理（`invoke_subagent`）**，仅在 `$t3-adversarial` 对抗审查（默认路由至 Codex `gpt-6.2-astra` High）等跨 Provider 场景才使用 `delegate_task`；原来的省额度方案以 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md) 保留在同一分支，方便仍使用 Gemini Pro 20$ 的用户按需选用。
 
 ### 5. 一点写提示词的克制
 **“现在基模越来越强大，很多工作流其实已被内化到大模型中。所以 SKILL 要精炼、少改已有内容，只添加必要功能和约束。”** 本仓库的 Skills 和 `AGENTS.md` 都尽量守住这条底线——只写清楚边界、权责和防踩坑护栏，不写长篇大论教大模型怎么走路。
@@ -98,17 +100,19 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 
 ## 配套全局提示词（Codex & Gemini `AGENTS.md`）
 
-仓库同时收录了两份配套全局提示词文件，可与 `t3-secretary`、`t3-adversarial` 等技能配合使用：
+仓库同时收录了配套全局提示词文件，可与 `t3-secretary`、`t3-adversarial` 等技能配合使用：
 
 - **Codex 全局提示词**：[`prompts/codex/AGENTS.md`](prompts/codex/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/codex/AGENTS.md)）
   - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）、主/子代理静默委派及三档模型分工。
-- **Gemini（Antigravity + T3 Code）全局提示词**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
-  - 涵盖多会话与 Git worktree 隔离，以及 T3 Code 跨 Provider 子代理委派规则（保护 Gemini 额度、繁杂检索/整理外包 Codex/GPT、只交事实不代定调、复用上下文与两档日常模型分工）。
+- **Gemini（Antigravity + T3 Code）主力版（推荐 Gemini Ultra / 额度充足）**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
+  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`schedule` 与 `Scheduled Task`）、主动委派 Antigravity 内置子代理（默认 `inherit` 全顶配、静默交付、不重复执行），以及 `$t3-adversarial` 默认跨 Provider 路由（Codex `gpt-6.2-astra` High）。
+- **Gemini（Antigravity + T3 Code）省额度外包版（适用 Gemini Pro 20$ + GPT Pro 100$）**：[`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.pro-offload.md)）
+  - 保护有限 Gemini 额度，日常繁杂检索/整理/实现外包 Codex/GPT（`delegate_task`），只交事实不代定调、复用上下文与两档日常模型分工。
 
 ### 使用方式
 
 - **通过 CC Switch 配置**：打开 CC Switch，进入 **提示词** 对应客户端页面，新建或编辑预设，将对应 `AGENTS.md` 内容复制粘贴进去并启用。
-- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`。
+- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`（Gemini 用户按自身订阅档位二选一复制为 `AGENTS.md` 即可）。
 
 > **提示**：
 > - 文件中的具体模型名称、推理强度设置以及“遵循仓库 `协作流程`”等约定，请**按自己使用的模型与仓库规范按需替换**。
@@ -123,7 +127,8 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 │   ├── codex/
 │   │   └── AGENTS.md
 │   └── gemini/
-│       └── AGENTS.md
+│       ├── AGENTS.md              # Gemini 主力版（Ultra / 优先内置子代理）
+│       └── AGENTS.pro-offload.md  # Gemini Pro 省额度版（繁杂任务外包 Codex/GPT）
 ├── t3-adversarial/
 │   └── SKILL.md
 ├── t3-secretary/
