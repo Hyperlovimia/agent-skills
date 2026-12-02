@@ -56,7 +56,7 @@
 
 于是最初补了省额度外包版 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)：**“调研时的一些搜寻、检索、整理等繁杂的内容，以及其他不涉及决策、取舍的内容，交给 GPT 子代理完成”**。为了避免干扰 Gemini 发挥其积极性，日常 GPT 子代理只准当力工😆，**不把疑难诊断和方案取舍也交给GPT**。主方案成形后再走 `$t3-adversarial` 对抗性审查。
 
-后来 Gemini 升级到 Ultra 10x、额度充足后，主力 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 改回了**优先使用 Antigravity 内置子代理（`invoke_subagent`）**，仅在 `$t3-adversarial` 对抗审查（默认路由至 Codex `gpt-6.2-astra` High）等跨 Provider 场景才使用 `delegate_task`；原来的省额度方案以 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md) 保留在同一分支，方便仍使用 Gemini Pro 20$ 的用户按需选用。
+后来 Gemini 升级到 Ultra 10x、额度充足后，主力 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 改回了**优先使用 Antigravity 内置子代理（`invoke_subagent`）**；原来的省额度方案以 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md) 保留在同一分支，方便仍使用 Gemini Pro 20$ 的用户按需选用。
 
 ### 5. 一点写提示词的克制
 **“现在基模越来越强大，很多工作流其实已被内化到大模型中。所以 SKILL 要精炼、少改已有内容，只添加必要功能和约束。”** 本仓库的 Skills 和 `AGENTS.md` 都尽量守住这条底线——只写清楚边界、权责和防踩坑护栏，不写长篇大论教大模型怎么走路。
