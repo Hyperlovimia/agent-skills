@@ -38,7 +38,7 @@
 ### 模型和推理强度
 
 - *默认——直接继承：* 日常内置子代理的 `Model` 一律默认使用 `inherit`（除非用户另行指定）。
-- *`$t3-adversarial` 默认路由（T3 Code 跨 Provider）：* 调用 `$t3-adversarial` 且用户未另行指定审查模型时，默认通过 `delegate_task` 委派 Codex 的 **GPT-6.2 Astra High**。
+- *`$t3-adversarial` 默认路由（T3 Code 跨 Provider）：* 调用 `$t3-adversarial` 且用户未另行指定审查模型时，默认通过 `delegate_task` 委派 Codex 的 **GPT-6.3 Astra High**。
 
 ### `/swarm` 优先级例外
 

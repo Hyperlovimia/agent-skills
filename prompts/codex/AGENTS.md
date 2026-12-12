@@ -58,7 +58,8 @@ does not apply to `wait_agent`. Do not repeatedly use short timeouts when no new
 
 ### 模型和推理强度
 
-- *默认——GPT-6.2 Sol High：* 大部分任务使用 `gpt-6.2-sol`（`high`）。
-- *疑难诊断——GPT-6.2 Sol Max：* 多根因排查、跨模块设计取舍、高风险改动独立审查及其他困难工作，使用 `gpt-6.2-sol`（`max`）。
-- *重复查询、简单操作与计算机操作——GPT-6.1 Terra Max：* 批次状态查询、按清单核对文件、日志字段提取、固定规则汇总、简单操作及独立计算机操作，使用 `gpt-6.1-terra`（`max`）；当前使用其他模型时，应将计算机操作委派给 `gpt-6.1-terra` 子代理。
-- 用户明确指定模型或推理强度时优先遵循；每当覆盖 `model` 时，必须同时明确设置 `reasoning_effort`。
+用户指定的模型和推理强度优先，其余情况可参考以下分工。
+
+- **日常开发、测试、调研**默认用 `gpt-6.2-sol`（`high`），简单重复任务可用 `medium`。
+- **疑难排查、复杂设计与审查、图像与音视频分析**优先考虑 `gpt-6.3-astra`（`medium`），需要深入推理时可用 `high`。
+- **浏览器和桌面操作** 默认用 `gpt-6.1-terra`，短程简单操作用 `medium` 思考，长程或复杂操作可用 `max`。

@@ -109,6 +109,7 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 
 - **Codex 全局提示词**：[`prompts/codex/AGENTS.md`](prompts/codex/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/codex/AGENTS.md)）
   - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）及静默委派。子代理按任务难度、输入模态和验收方式选型。
+  - 将[子代理配置片段](prompts/codex/config.toml)合并到 `~/.codex/config.toml`。如果已有同名配置表，在表内更新对应字段，保留其他设置。
 - **Gemini（Antigravity + T3 Code）主力版（推荐 Gemini Ultra / 额度充足）**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
   - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`schedule` 与 `Scheduled Task`）、主动委派 Antigravity 内置子代理（默认 `inherit` 全顶配、静默交付、不重复执行），以及 `$t3-adversarial` 默认跨 Provider 路由（Codex 旗舰模型）。
 - **Gemini（Antigravity + T3 Code）省额度外包版（适用 Gemini Pro 20$ + GPT Pro 100$）**：[`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.pro-offload.md)）
@@ -203,7 +204,8 @@ fsutil hardlink list $dst
 ├── README.md
 ├── prompts/
 │   ├── codex/
-│   │   └── AGENTS.md
+│   │   ├── AGENTS.md
+│   │   └── config.toml            # Codex 子代理配置片段
 │   └── gemini/
 │       ├── AGENTS.md              # Gemini 主力版（Ultra / 优先内置子代理）
 │       └── AGENTS.pro-offload.md  # Gemini Pro 省额度版（繁杂任务外包 Codex/GPT）

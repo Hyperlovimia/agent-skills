@@ -1,0 +1,11 @@
+# 与同目录 AGENTS.md 中的子代理委派规则配套。
+# 合并到 ~/.codex/config.toml 时，已有的表只需补充或更新对应字段。
+
+[features.multi_agent_v2]
+enabled = true
+default_wait_timeout_ms = 600000  # wait_agent 默认等待 10 分钟
+
+[agents]
+max_concurrent_threads_per_session = 10
+default_subagent_model = "gpt-6.2-sol"
+default_subagent_reasoning_effort = "high"
