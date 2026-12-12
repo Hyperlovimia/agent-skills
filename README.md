@@ -11,6 +11,7 @@
 | [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：与子代理进行多轮对抗式方案审查或辩论，保持主代理主见与子代理会话连续（默认最多 3 轮），最终输出共同见解与分歧点供用户决策。可单独调用，也作为 `t3-secretary` 调研/方案审查场景的依赖技能。 | 依赖 T3 Code 中支持复用子代理会话的编排环境（跨 Provider 需 `delegate_task` + `t3_thread_send`） |
 | [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：双角色（一秘书统筹多项目经理）异步协作协议，支持异构 PM 选型、双层 TODO 管理（秘书私有索引 + 主仓库单项目 `TODO.md`）、6 小时定时汇报、阻塞介入、完工验收与定时任务清理。 | 依赖 T3 Code 线程与定时任务工具；调研/方案对抗审查场景依赖本仓库 [`t3-adversarial`](t3-adversarial/SKILL.md)（建议一并安装） |
 | [`visualize`](visualize/SKILL.md) | **可视化表达（丰富图谱模式）**：使用内嵌 HTML 图谱与排版组件结构化呈现复杂逻辑、横向对比与密集信息；支持按需导出为 Obsidian Artifact Embed 代码块。 | 依赖宿主客户端的 HTML 渲染能力（T3 Code 下配合 `html_preview` / `html_render`；Obsidian 导出需安装 Artifact Embed 插件） |
+| [`zotero-library-conventions`](zotero-library-conventions/SKILL.md) | **AutoResearch Zotero 论文库规范**：定义五层解耦分类树、一文多挂规则、三维正交标签受控词表（`role/*`、`status/*`、`topic/*`）、`00_Inbox` 清理 SOP 及 AutoResearch 结构化笔记模板，供所有 Agent 统一维护与检索本地论文库。 | 依赖 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的 `zotero-cli`（建议搭配 Zotero 10+ 本地授权读写） |
 
 ### 各 Skill 简要说明
 
@@ -28,6 +29,10 @@
 #### 3. `visualize`
 - **适用场景**：回复包含流程图、架构图、状态机、多维横向对比、信息卡片或需要折叠收拢的密集内容时，优先以内嵌 HTML 提升可读性。
 - **扩展能力**：当明确要求写入 Obsidian（如 `$visualize 写入 Obsidian`）时，加载 [`references/obsidian-artifact.md`](visualize/references/obsidian-artifact.md)，将可视化组件以 `artifact` 围栏代码块写入指定笔记。
+
+#### 4. `zotero-library-conventions`
+- **适用场景**：维护、整理、去重、打标或清理本地 Zotero 论文库，以及在 AutoResearch 流程中检索基线（`role/baseline`）、基准（`role/benchmark`）与已否决方向（`03_Ideas_&_Graveyard`）。
+- **核心机制**：以五层分类树解耦工作流与知识库，配合一文多挂与三维正交标签（`role/*`、`status/*`、`topic/*`）统一多 Agent 口径；需要写论文卡片笔记或避坑复盘时按需加载 [`references/note-template.md`](zotero-library-conventions/references/note-template.md)。
 
 ## 动机
 
@@ -103,9 +108,9 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 仓库同时收录了配套全局提示词文件，可与 `t3-secretary`、`t3-adversarial` 等技能配合使用：
 
 - **Codex 全局提示词**：[`prompts/codex/AGENTS.md`](prompts/codex/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/codex/AGENTS.md)）
-  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）、主/子代理静默委派及三档模型分工。
+  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）及静默委派。子代理按任务难度、输入模态和验收方式选型。
 - **Gemini（Antigravity + T3 Code）主力版（推荐 Gemini Ultra / 额度充足）**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
-  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`schedule` 与 `Scheduled Task`）、主动委派 Antigravity 内置子代理（默认 `inherit` 全顶配、静默交付、不重复执行），以及 `$t3-adversarial` 默认跨 Provider 路由（Codex `gpt-6.2-astra` High）。
+  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`schedule` 与 `Scheduled Task`）、主动委派 Antigravity 内置子代理（默认 `inherit` 全顶配、静默交付、不重复执行），以及 `$t3-adversarial` 默认跨 Provider 路由（Codex 旗舰模型）。
 - **Gemini（Antigravity + T3 Code）省额度外包版（适用 Gemini Pro 20$ + GPT Pro 100$）**：[`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.pro-offload.md)）
   - 保护有限 Gemini 额度，日常繁杂检索/整理/实现外包 Codex/GPT（`delegate_task`），只交事实不代定调、复用上下文与两档日常模型分工。
 
@@ -211,8 +216,12 @@ fsutil hardlink list $dst
 │   │   └── secretary.md
 │   └── scripts/
 │       └── cleanup_indices.py
-└── visualize/
+├── visualize/
+│   ├── SKILL.md
+│   └── references/
+│       └── obsidian-artifact.md
+└── zotero-library-conventions/
     ├── SKILL.md
     └── references/
-        └── obsidian-artifact.md
+        └── note-template.md
 ```
