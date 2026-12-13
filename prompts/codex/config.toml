@@ -7,5 +7,5 @@ default_wait_timeout_ms = 600000  # wait_agent 默认等待 10 分钟
 
 [agents]
 max_concurrent_threads_per_session = 10
-default_subagent_model = "gpt-6.2-sol"
-default_subagent_reasoning_effort = "high"
+default_subagent_model = "gpt-6.3-astra"
+default_subagent_reasoning_effort = "medium"
