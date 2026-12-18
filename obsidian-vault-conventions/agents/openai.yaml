@@ -1,0 +1,3 @@
+interface:
+  display_name: "Obsidian Vault Conventions"
+  short_description: "Personal Obsidian vault layout, Bases entrypoints, minimal frontmatter, and asset link rules"
