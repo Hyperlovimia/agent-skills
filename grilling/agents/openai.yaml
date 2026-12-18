@@ -1,0 +1,3 @@
+interface:
+  display_name: "Grilling"
+  short_description: "Multi-round design-tree interview when the user asks to be grilled"

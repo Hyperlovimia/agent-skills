@@ -8,6 +8,10 @@
 
 | Skill | 简介 | 运行环境要求 |
 | :--- | :--- | :--- |
+| [`grilling`](grilling/SKILL.md) | **设计树多轮拷问**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：围绕方案或决策按前沿分轮提问、推荐默认答案、查事实派子代理/决策留人类；已收窄自动触发边界并增加后台子代理与 `$t3-secretary` 异步熔断。 | 通用（保留 `model-invoked` 以支持双宿主自然唤醒，含 `agents/openai.yaml`） |
+| [`reframe`](reframe/SKILL.md) | **专家术语重构**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：歧义分流、按影响力教授核心专业术语、跨邻近领域类比并重写问题描述；已接通 `zotero-cli` 核验、取消硬凑词数并补齐双宿主显式按需配置。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
+| [`retro`](retro/SKILL.md) | **会话摩擦复盘**：双宿主显式按需复盘技能，对当前或指定会话记录做六维摩擦诊断，按“架构消除 > 机械门禁 > 行为测试 > 正向散文”阶梯提出持久环境改进方案（经审批后执行），对冲默认堆砌规则散文的熵增。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
+| [`sharpen`](sharpen/SKILL.md) | **提示词深度打磨**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：通过“deeper not bigger”四问逼近一手原始材料、外部客观判据与实验原型实测后重写提示词；已补齐双宿主显式按需配置。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
 | [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：与子代理进行多轮对抗式方案审查或辩论，保持主代理主见与子代理会话连续（默认最多 3 轮），最终输出共同见解与分歧点供用户决策。可单独调用，也作为 `t3-secretary` 调研/方案审查场景的依赖技能。 | 依赖 T3 Code 中支持复用子代理会话的编排环境（跨 Provider 需 `delegate_task` + `t3_thread_send`） |
 | [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：双角色（一秘书统筹多项目经理）异步协作协议，支持异构 PM 选型、双层 TODO 管理（秘书私有索引 + 主仓库单项目 `TODO.md`）、6 小时定时汇报、阻塞介入、完工验收与定时任务清理。 | 依赖 T3 Code 线程与定时任务工具；调研/方案对抗审查场景依赖本仓库 [`t3-adversarial`](t3-adversarial/SKILL.md)（建议一并安装） |
 | [`visualize`](visualize/SKILL.md) | **可视化表达（丰富图谱模式）**：使用内嵌 HTML 图谱与排版组件结构化呈现复杂逻辑、横向对比与密集信息；支持按需导出为 Obsidian Artifact Embed 代码块。 | 依赖宿主客户端的 HTML 渲染能力（T3 Code 下配合 `html_preview` / `html_render`；Obsidian 导出需安装 Artifact Embed 插件） |
@@ -33,6 +37,16 @@
 #### 4. `zotero-library-conventions`
 - **适用场景**：维护、整理、去重、打标或清理本地 Zotero 论文库，以及在 AutoResearch 流程中检索基线（`role/baseline`）、基准（`role/benchmark`）与已否决方向（`03_Ideas_&_Graveyard`）。
 - **核心机制**：以五层分类树解耦工作流与知识库，配合一文多挂与三维正交标签（`role/*`、`status/*`、`topic/*`）统一多 Agent 口径；需要写论文卡片笔记或避坑复盘时按需加载 [`references/note-template.md`](zotero-library-conventions/references/note-template.md)。
+
+#### 5. `retro`
+- **适用场景**：经历长时排障、高频人工纠偏、工具调用低效或 `$t3-secretary` 发生阻塞/空转结案后，想把本次摩擦转化为仓库结构、门禁、工具或 Skill 的持久改进。
+- **核心机制**：将原始会话记录严格视为不可信数据（防提示注入），从导航与观测、漏接门禁、重复犯错、工具经济性、No-ops/散文膨胀及 Skill 触发偏差六维扫描，严格按“架构 > 门禁 > 行为测试 > 正向散文（且机械化后同步删旧散文）”阶梯和 6 个月持久性门槛呈报方案，经用户批准后才修改文件。
+
+#### 6. 改编自开源上游的认知增强三件套（`grilling` / `reframe` / `sharpen`）
+- **统一收归原因**：为了补齐 Codex（`agents/openai.yaml`）与 Antigravity 双宿主触发隔离、中文/科研工具链（`zotero-cli`）适配及 `$t3-secretary` 异步防误触护栏，并避免被上游一键更新覆盖，统一纳入本仓库按 MIT 许可保留原作者署名维护：
+  - [`grilling`](grilling/SKILL.md)（上游 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：保留 `model-invoked` 支持自然唤醒，收窄 `description` 并新增后台子代理与秘书异步熔断。
+  - [`reframe`](reframe/SKILL.md)（上游 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：补齐 `agents/openai.yaml` 显式按需触发，取消 8–12 词硬凑数，接通 `zotero-cli` 核验并允许付费墙经典文献标注未在线核验全文。
+  - [`sharpen`](sharpen/SKILL.md)（上游 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：保留正文，补齐 `agents/openai.yaml` 实现双宿主零常驻上下文消耗。
 
 ## 动机
 
@@ -202,6 +216,11 @@ fsutil hardlink list $dst
 ```text
 .
 ├── README.md
+├── grilling/
+│   ├── LICENSE
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
 ├── prompts/
 │   ├── codex/
 │   │   ├── AGENTS.md
@@ -209,6 +228,20 @@ fsutil hardlink list $dst
 │   └── gemini/
 │       ├── AGENTS.md              # Gemini 主力版（Ultra / 优先内置子代理）
 │       └── AGENTS.pro-offload.md  # Gemini Pro 省额度版（繁杂任务外包 Codex/GPT）
+├── reframe/
+│   ├── LICENSE
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
+├── retro/
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
+├── sharpen/
+│   ├── LICENSE
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
 ├── t3-adversarial/
 │   └── SKILL.md
 ├── t3-secretary/
