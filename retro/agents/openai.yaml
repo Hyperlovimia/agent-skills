@@ -1,6 +1,6 @@
 interface:
   display_name: "Retro"
-  short_description: "Audit session friction and encode durable fixes in structure over prose"
+  short_description: "Audit session friction and encode durable fixes over prose"
 
 policy:
   allow_implicit_invocation: false

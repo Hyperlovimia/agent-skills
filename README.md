@@ -1,6 +1,6 @@
 # Agent Skills
 
-个人维护的 AI Agent Skills 与配套提示词集合，包含 **T3 Code 多代理协作协议**、**可视化表达规范**以及 **Codex / Gemini 全局 `AGENTS.md`**。其中 Skills 支持通过 [CC Switch](https://github.com/farion1231/cc-switch) 直接导入与一键更新。
+个人维护的 AI Agent Skills 与配套提示词集合，涵盖 **T3 Code 多代理协作协议**、**个人知识/文献库规范（Obsidian & Zotero）**、**会话复盘与认知增强工具**、**可视化表达规范**以及 **Codex / Gemini 全局 `AGENTS.md`**。其中 Skills 支持通过 [CC Switch](https://github.com/farion1231/cc-switch) 直接导入与一键更新。
 
 > **说明**：CC Switch 仅负责安装与同步 Skill 文件；AGENTS.md 需要自行复制到本地。
 
@@ -8,14 +8,14 @@
 
 | Skill | 简介 | 运行环境要求 |
 | :--- | :--- | :--- |
-| [`grilling`](grilling/SKILL.md) | **设计树多轮拷问**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：围绕方案或决策按前沿分轮提问、推荐默认答案、查事实派子代理/决策留人类；已收窄自动触发边界并增加后台子代理与 `$t3-secretary` 异步熔断。 | 通用（保留 `model-invoked` 以支持双宿主自然唤醒，含 `agents/openai.yaml`） |
+| [`grilling`](grilling/SKILL.md) | **设计树多轮拷问**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：围绕方案或决策按前沿分轮提问、推荐默认答案、自行查事实/决策留人类；已收窄自动触发边界并增加后台子代理与 `$t3-secretary` 异步熔断。 | 通用（保留 `model-invoked` 以支持双宿主自然唤醒，含 `agents/openai.yaml`） |
 | [`obsidian-vault-conventions`](obsidian-vault-conventions/SKILL.md) | **Obsidian 个人知识库规范**：定义冷热分层目录、`00_Meta/Bases/` 动态入口（零手动索引）、正交极简 Frontmatter、Pandoc 兼容相对图片路径与按需巡检；已收窄触发边界并去掉与 `obsidian-cli` 的重复说明。 | 依赖 Obsidian 1.12+ 官方 CLI（搭配 `obsidian-cli` / `obsidian-markdown` / `obsidian-bases`，含 `agents/openai.yaml`） |
 | [`reframe`](reframe/SKILL.md) | **专家术语重构**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：歧义分流、按影响力教授核心专业术语、跨邻近领域类比并重写问题描述；已接通 `zotero-cli` 核验、取消硬凑词数并补齐双宿主显式按需配置。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
 | [`retro`](retro/SKILL.md) | **会话摩擦复盘**：双宿主显式按需复盘技能，对当前或指定会话记录做六维摩擦诊断，按“架构消除 > 机械门禁 > 行为测试 > 正向散文”阶梯提出持久环境改进方案（经审批后执行），对冲默认堆砌规则散文的熵增。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
 | [`sharpen`](sharpen/SKILL.md) | **提示词深度打磨**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：通过“deeper not bigger”四问逼近一手原始材料、外部客观判据与实验原型实测后重写提示词；已补齐双宿主显式按需配置。 | 通用（显式按需调用，`disable-model-invocation: true` + `agents/openai.yaml` 禁用隐式唤醒） |
-| [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：与子代理进行多轮对抗式方案审查或辩论，保持主代理主见与子代理会话连续（默认最多 3 轮），最终输出共同见解与分歧点供用户决策。可单独调用，也作为 `t3-secretary` 调研/方案审查场景的依赖技能。 | 依赖 T3 Code 中支持复用子代理会话的编排环境（跨 Provider 需 `delegate_task` + `t3_thread_send`） |
-| [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：双角色（一秘书统筹多项目经理）异步协作协议，支持异构 PM 选型、双层 TODO 管理（秘书私有索引 + 主仓库单项目 `TODO.md`）、6 小时定时汇报、阻塞介入、完工验收与定时任务清理。 | 依赖 T3 Code 线程与定时任务工具；调研/方案对抗审查场景依赖本仓库 [`t3-adversarial`](t3-adversarial/SKILL.md)（建议一并安装） |
-| [`visualize`](visualize/SKILL.md) | **可视化表达（丰富图谱模式）**：使用内嵌 HTML 图谱与排版组件结构化呈现复杂逻辑、横向对比与密集信息；支持按需导出为 Obsidian Artifact Embed 代码块。 | 依赖宿主客户端的 HTML 渲染能力（T3 Code 下配合 `html_preview` / `html_render`；Obsidian 导出需安装 Artifact Embed 插件） |
+| [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：与审查子代理开展多轮对抗式方案审查或辩论，保持主代理主见与子代理会话连续（默认最多 3 轮），最终输出共同见解与分歧点供用户决策。可单独调用，也作为 `t3-secretary` 调研/方案审查场景的依赖技能。 | 依赖 T3 Code 中支持复用子代理会话的编排环境（含 `agents/openai.yaml`） |
+| [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：双角色（一秘书统筹多项目经理）异步协作协议，支持异构 PM 选型、通俗人话汇报（融合 [`cursor/plugins` `pstack` `bro`](https://github.com/cursor/plugins/tree/main/pstack/skills/bro) 理念）、双层 TODO 管理（`~/.agents/skills/t3-secretary/indices/` 私有索引 + 主仓库 `.agents/t3-secretary/` 单项目 `TODO.md`）、6 小时定时汇报、阻塞介入、完工验收与定时任务清理。 | 依赖 T3 Code 线程与定时任务工具；对抗审查场景依赖 [`t3-adversarial`](t3-adversarial/SKILL.md)（含 `agents/openai.yaml`） |
+| [`visualize`](visualize/SKILL.md) | **可视化表达**：双宿主显式按需调用，将复杂逻辑、横向对比与密集信息结构化呈现为内嵌 HTML 组件；支持按需导出为 Obsidian Artifact Embed 代码块（对齐 `obsidian-vault-conventions`）。 | 依赖宿主可视化工具或 Markdown 内嵌 HTML 能力（显式按需，`disable-model-invocation: true` + `agents/openai.yaml`；Obsidian 导出需 Artifact Embed 插件） |
 | [`zotero-library-conventions`](zotero-library-conventions/SKILL.md) | **AutoResearch Zotero 论文库规范**：定义五类顶层合集与一文多挂、`role/*` + 可选 `topic/*` 正交标签（取消易漂移的 `status/*` 与静态课题硬编码）、`00_Inbox` 独有护栏及卡片/避坑笔记模板。 | 依赖 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的 `zotero-cli`（建议搭配 Zotero 10+ 本地授权读写，含 `agents/openai.yaml`） |
 
 ### 各 Skill 简要说明
@@ -32,8 +32,8 @@
 - **技能依赖**：使用调研/方案对抗审查能力时依赖 [`t3-adversarial`](t3-adversarial/SKILL.md)，建议通过 CC Switch 同时安装两者（`t3-adversarial` 仍可完全独立调用）。
 
 #### 3. `visualize`
-- **适用场景**：回复包含流程图、架构图、状态机、多维横向对比、信息卡片或需要折叠收拢的密集内容时，优先以内嵌 HTML 提升可读性。
-- **扩展能力**：当明确要求写入 Obsidian（如 `$visualize 写入 Obsidian`）时，加载 [`references/obsidian-artifact.md`](visualize/references/obsidian-artifact.md)，将可视化组件以 `artifact` 围栏代码块写入指定笔记。
+- **适用场景**：显式调用（Codex `$visualize` / Antigravity `/visualize`）展示流程图、架构图、状态机、多维横向对比或折叠信息卡片时按单条回复生效，不劫持后续普通问答与后台异步汇报。
+- **扩展能力**：当明确要求写入 Obsidian（如 `$visualize 写入 Obsidian` / `/visualize 写入 Obsidian`）时，加载 [`references/obsidian-artifact.md`](visualize/references/obsidian-artifact.md)，按 `obsidian-vault-conventions` 目录与 `99_Assets/` 规范以 `artifact` 围栏代码块写入笔记。
 
 #### 4. `zotero-library-conventions`
 - **适用场景**：维护、整理、去重、打标或清理本地 Zotero 论文库，以及在 AutoResearch 流程中检索基线（`role/baseline`）、基准（`role/benchmark`）与已否决方向（`03_Ideas_&_Graveyard`）。
@@ -78,9 +78,9 @@
 ### 4. ~~只恨财力不足😭~~ （已升级 Ultra 😋）
 最初我的 Gemini 只有一个 20$ 的 Pro 订阅，GPT 是 100$ 的 Pro，**“Gemini 额度限制只有 GPT 的 1/10”**，调研决策型 PM 根本经不起 Gemini 事事亲力亲为，更不能让它狂调同样烧 Gemini 额度的内置子代理。
 
-于是最初补了省额度外包版 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)：**“调研时的一些搜寻、检索、整理等繁杂的内容，以及其他不涉及决策、取舍的内容，交给 GPT 子代理完成”**。为了避免干扰 Gemini 发挥其积极性，日常 GPT 子代理只准当力工😆，**不把疑难诊断和方案取舍也交给GPT**。主方案成形后再走 `$t3-adversarial` 对抗性审查。
+于是最初写过一版省额度外包配置：**“调研时的一些搜寻、检索、整理等繁杂的内容，以及其他不涉及决策、取舍的内容，交给 GPT 子代理完成”**。为了避免干扰 Gemini 发挥其积极性，日常 GPT 子代理只准当力工😆，**不把疑难诊断和方案取舍也交给GPT**。主方案成形后再走 `$t3-adversarial` 对抗性审查。
 
-后来 Gemini 升级到 Ultra 10x、额度充足后，主力 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 改回了**优先使用 Antigravity 内置子代理（`invoke_subagent`）**；原来的省额度方案以 [`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md) 保留在同一分支，方便仍使用 Gemini Pro 20$ 的用户按需选用。
+后来 Gemini 升级到 Ultra 10x、额度充足后，主力 [`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md) 改回了**优先使用 Antigravity 内置子代理（`invoke_subagent`）**，旧省额度外包版随之收敛移除。
 
 ### 5. 一点写提示词的克制
 **“现在基模越来越强大，很多工作流其实已被内化到大模型中。所以 SKILL 要精炼、少改已有内容，只添加必要功能和约束。”** 本仓库的 Skills 和 `AGENTS.md` 都尽量守住这条底线——只写清楚边界、权责和防踩坑护栏，不写长篇大论教大模型怎么走路。
@@ -127,17 +127,15 @@ git clone https://github.com/Hyperlovimia/agent-skills.git
 仓库同时收录了配套全局提示词文件，可与 `t3-secretary`、`t3-adversarial` 等技能配合使用：
 
 - **Codex 全局提示词**：[`prompts/codex/AGENTS.md`](prompts/codex/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/codex/AGENTS.md)）
-  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）及静默委派。子代理按任务难度、输入模态和验收方式选型。
+  - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`wait_agent` 与 `Scheduled Task`）及静默委派。子代理按任务复杂度（日常/疑难复杂推理、实时简单/批量固定流程、独立电脑自动化）选型。
   - 将[子代理配置片段](prompts/codex/config.toml)合并到 `~/.codex/config.toml`。如果已有同名配置表，在表内更新对应字段，保留其他设置。
-- **Gemini（Antigravity + T3 Code）主力版（推荐 Gemini Ultra / 额度充足）**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
+- **Gemini（Antigravity + T3 Code）全局提示词**：[`prompts/gemini/AGENTS.md`](prompts/gemini/AGENTS.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.md)）
   - 涵盖多会话与 Git worktree 隔离、长时任务追踪（`schedule` 与 `Scheduled Task`）、主动委派 Antigravity 内置子代理（默认 `inherit` 全顶配、静默交付、不重复执行），以及 `$t3-adversarial` 默认跨 Provider 路由（Codex 旗舰模型）。
-- **Gemini（Antigravity + T3 Code）省额度外包版（适用 Gemini Pro 20$ + GPT Pro 100$）**：[`prompts/gemini/AGENTS.pro-offload.md`](prompts/gemini/AGENTS.pro-offload.md)（[Raw 原文](https://raw.githubusercontent.com/Hyperlovimia/agent-skills/main/prompts/gemini/AGENTS.pro-offload.md)）
-  - 保护有限 Gemini 额度，日常繁杂检索/整理/实现外包 Codex/GPT（`delegate_task`），只交事实不代定调、复用上下文与两档日常模型分工。
 
 ### 使用方式
 
 - **通过 CC Switch 配置**：打开 CC Switch，进入 **提示词** 对应客户端页面，新建或编辑预设，将对应 `AGENTS.md` 内容复制粘贴进去并启用。
-- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`（Gemini 用户按自身订阅档位二选一复制为 `AGENTS.md` 即可）（Gemini 必须同时保存在 `~/.gemini/AGENTS.md` 或创建一个硬链接）。
+- **手动配置**：分别保存到本地 `~/.codex/AGENTS.md` 或 `~/.gemini/config/AGENTS.md`（Gemini 必须同时保存在 `~/.gemini/AGENTS.md` 或创建一个硬链接）。
 
 #### T3 Code Bug 说明
 
@@ -235,8 +233,7 @@ fsutil hardlink list $dst
 │   │   ├── AGENTS.md
 │   │   └── config.toml            # Codex 子代理配置片段
 │   └── gemini/
-│       ├── AGENTS.md              # Gemini 主力版（Ultra / 优先内置子代理）
-│       └── AGENTS.pro-offload.md  # Gemini Pro 省额度版（繁杂任务外包 Codex/GPT）
+│       └── AGENTS.md              # Gemini 全局提示词（优先内置子代理）
 ├── reframe/
 │   ├── LICENSE
 │   ├── SKILL.md
@@ -252,9 +249,13 @@ fsutil hardlink list $dst
 │   └── agents/
 │       └── openai.yaml
 ├── t3-adversarial/
-│   └── SKILL.md
+│   ├── SKILL.md
+│   └── agents/
+│       └── openai.yaml
 ├── t3-secretary/
 │   ├── SKILL.md
+│   ├── agents/
+│   │   └── openai.yaml
 │   ├── references/
 │   │   ├── project-manager.md
 │   │   └── secretary.md
@@ -262,6 +263,8 @@ fsutil hardlink list $dst
 │       └── cleanup_indices.py
 ├── visualize/
 │   ├── SKILL.md
+│   ├── agents/
+│   │   └── openai.yaml
 │   └── references/
 │       └── obsidian-artifact.md
 └── zotero-library-conventions/

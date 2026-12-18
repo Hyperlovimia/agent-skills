@@ -13,4 +13,4 @@ If their description could name more than one problem, first list the two or thr
 3. Name what they didn't mention but should care about.
 4. Rewrite their description with the new words.
 
-Verify citations against local Zotero (via `zotero-cli`), repository sources, or accessible official docs and preprints. Open accessible links to confirm the term is used that way; if a canonical source sits behind a paywall or anti-bot gate, keep it and mark "full text not verified online" rather than faking verification or dropping a foundational reference. Cut any speculative citation you cannot verify. No padding.
+Verify citations against local Zotero (via `zotero-cli`, when available and relevant), repository sources, or accessible official docs and preprints. Open accessible links to confirm the term is used that way; if a canonical source sits behind a paywall or anti-bot gate, still verify its bibliographic metadata or abstract (via local Zotero, DOI, or an index) and mark "full text not verified online" rather than faking verification or dropping a foundational reference. Cut any citation whose existence or usage you cannot verify. No padding.

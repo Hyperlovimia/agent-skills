@@ -1,0 +1,3 @@
+interface:
+  display_name: "T3 Adversarial Review"
+  short_description: "Multi-round adversarial review with persistent critic agent"

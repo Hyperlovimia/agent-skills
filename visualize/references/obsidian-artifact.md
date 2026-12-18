@@ -4,7 +4,7 @@
 
 ## 写入流程
 
-1. 优先使用用户指定的 `.md` 路径，其次使用项目约定的默认笔记或目录。项目无约定时使用项目根目录下的 `output/`。只指定目录时按内容标题命名。相对路径以项目根目录为准。
+1. **路径与库规范对齐**：写入个人 Obsidian 知识库时，Vault 定位、默认目录（`10_Knowledge/<主学科>/`）、新建笔记极简 Frontmatter 及含反斜杠或大块内容的直写方式，一律遵循 `obsidian-vault-conventions` 与 `obsidian-cli`。仅当用户明确要求导出到非 Vault 的普通项目目录且未指定路径时，才使用项目约定或根目录下 `output/`（只指定目录时按标题命名）。
 2. 复用已完成的内容。正文保留为普通 Markdown。之前已渲染的组件优先从原文件或渲染工具输入取回 HTML、CSS 和 JavaScript。源码缺失时说明缺少哪一部分。
 3. 将组件写入 `artifact` 围栏代码块。保留布局与交互，按需调整原渲染环境专用的样式变量和脚本依赖，使组件能在 Obsidian 的 iframe 中运行。
 4. 现有笔记保留原有内容。按用户指定位置插入，未指定时追加到末尾。目标位置已有相同内容时直接复用。回读确认 Markdown 和代码块完整后返回笔记路径。
@@ -29,10 +29,10 @@ height=220 title="结果摘要"
 
 ### 引用库内 HTML 文件
 
-需要多篇笔记复用同一文件时，在块内单独写一行相对于 Obsidian 库根目录的 `.html` 或 `.htm` 路径。
+需要多篇笔记复用同一文件时，遵循 `obsidian-vault-conventions` 将文件置于全库附件目录 `99_Assets/`，并在块内单独写一行相对于 Obsidian 库根目录的 `.html` 或 `.htm` 路径。
 
 ```artifact
-Assets/live-clock.html
+99_Assets/live-clock.html
 ```
 
 ### 引用外部网页
