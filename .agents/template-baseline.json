@@ -1,0 +1,32 @@
+{
+  "files": {
+    ".agents/check-plan.json": "b8188c8dcc9cfd7dd29b99a5b64e8f094276b2e6818183f9dfd561e87b746371",
+    ".agents/notes/README.md": "f379a82383d772036acb2e98e923efb791a6859ff8028799a8b42160b00e29f5",
+    ".gitattributes": "4ddfeb42cf5ca51deed66db6f753a26fcd491d25743649084924be9c32165a63",
+    ".rgignore": "6a70e92f29e8802319d598309eeb0c4ff5a6f1902cd8ce26d471b793718ef819",
+    "docs/reference/agent-notes.md": "b3be6fca304d82e0797fb7a4929d84b09a042c078fe6226d7b9a18c31a3a0e8d",
+    "tools/check.py": "a2047d1b11cc8528d240bc1efc445472022907d885b64f2e8d89352d71ac515e",
+    "tools/ci/check_repository_contents.py": "e147ccc94d6dcf1c1bc052e010d0b3bc45c4d6141ab81eedcb0bbd892fc71773",
+    "tools/ci/guard_ratchet.py": "42fb65c974b4f245fffd0e7dccb5ff5acef7edb9bf857355b6c13dc74a6aa56e",
+    "tools/ci/repo-policy.json": "8d2a83c028ccaaafe7fb81d273498b27ad5a7e1f721ef1e453d19e5f76c617d6",
+    "tools/ci/repo_view.py": "68ca93ded175baa6e5b0c7f38cdc15b7919c9cec308b28747a04ae0421286327",
+    "tools/diagnostics/manage_notes.py": "29329388583f063e4b39fdcbf38b5ede57ca4f86826ab4cc80b86b51fb427ef1",
+    "tools/diagnostics/md_parse.py": "e200b26eb7e7f98b776f1dd6b919bcbd6fbb179822e74f2b91a4df15bc544158",
+    "tools/diagnostics/profile_extensions.py": "afdf76904c3db5a48b4dede49c9784039e4fc3a09efe4f8b3e6a169b0786535d",
+    "tools/diagnostics/validate_agent_notes.py": "865effbb17b17b2735e67866eb6b5d9695257a938d45e1cfb04d2c90b110dd3c",
+    "tools/diagnostics/validate_docs_hygiene.py": "9ddc8319f9946f13944b59e5d594d257cff201140eec143868fa04dae83def79",
+    "tools/diagnostics/validate_docs_links.py": "ae312989038757d12c1cb7d6dea027dddb39d9258f6974bd545ec87cbee0acb0"
+  },
+  "options": {
+    "check": true,
+    "ci": "none",
+    "features": [
+      "notes",
+      "docs-guard",
+      "content-guard"
+    ],
+    "hooks": false
+  },
+  "schema": "repo-bootstrap-features/1",
+  "version": "sha256:ad5fa771a5dcd6ddc6ba38202137a48e3c1e7bc9d63627a9e2600243c8597334"
+}

@@ -1,0 +1,120 @@
+{
+  "schema": "repo-policy/2",
+  "agent_notes": {
+    "root": ".agents/notes",
+    "seals_dir": ".agents/notes/.seals",
+    "allowed_kinds": [
+      "design",
+      "validation",
+      "workflow"
+    ]
+  },
+  "docs_hygiene": {
+    "strict_prefixes": [
+      "*"
+    ],
+    "exempt_prefixes": [
+      "third_party/",
+      ".agents/notes/archived/"
+    ],
+    "template_prefixes": [
+      "docs/templates/"
+    ],
+    "agent_note_prefixes": [
+      ".agents/notes/proposed/",
+      ".agents/notes/implemented/",
+      ".agents/notes/rejected/"
+    ],
+    "postmortem_prefixes": [
+      "docs/postmortem/"
+    ],
+    "changelog_paths": [
+      "CHANGELOG.md"
+    ],
+    "core_entry_docs": [
+      "AGENTS.md",
+      "README.md",
+      "docs/reference/agent-notes.md",
+      "prompts/codex/AGENTS.md",
+      "prompts/gemini/AGENTS.md"
+    ],
+    "doc_budgets": {
+      "AGENTS.md": 3200,
+      "README.md": 7600
+    },
+    "doc_budget_patterns": {
+      "prompts/**/AGENTS.md": 3600,
+      "docs/**/*.md": 9600,
+      "*/SKILL.md": 4800,
+      "*/references/**/*.md": 9600
+    },
+    "doc_budget_exclude_prefixes": [
+      "docs/postmortem/",
+      "experiments/"
+    ]
+  },
+  "content_guard": {
+    "forbid_case_collisions": false,
+    "forbidden_output_roots": [
+      "run",
+      "logs",
+      "reports",
+      "tmp",
+      "temp",
+      "artifacts",
+      "build",
+      "dist"
+    ],
+    "forbidden_cache_dirs": [
+      "__pycache__",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".mypy_cache",
+      ".tox",
+      ".nox",
+      ".cache",
+      ".hypothesis",
+      ".ipynb_checkpoints",
+      "node_modules",
+      ".venv",
+      "venv",
+      ".local",
+      "htmlcov"
+    ],
+    "forbidden_suffixes": [
+      ".pyc",
+      ".pyo",
+      ".log",
+      ".tmp",
+      ".swp",
+      ".swo",
+      ".o",
+      ".so",
+      ".dll",
+      ".exe",
+      ".pyd",
+      ".dylib",
+      ".pth",
+      ".ckpt",
+      ".safetensors",
+      ".onnx",
+      ".pt"
+    ],
+    "forbidden_filenames": [
+      ".DS_Store",
+      "Thumbs.db",
+      "desktop.ini",
+      ".coverage"
+    ],
+    "forbidden_filename_suffixes": [
+      ".local.json",
+      ".pem",
+      ".key",
+      ".p12",
+      ".pfx",
+      ".ppk"
+    ],
+    "allowed_paths": [],
+    "allowed_weight_paths": []
+  }
+}

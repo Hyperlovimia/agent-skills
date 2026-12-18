@@ -1,0 +1,9 @@
+{
+  "schema": "repo-bootstrap-check-plan/1",
+  "steps": [
+    "agent_notes",
+    "docs_links",
+    "docs_hygiene",
+    "repo_contents"
+  ]
+}
