@@ -9,14 +9,14 @@
 | Skill | 简介 | 运行环境与触发方式 |
 | :--- | :--- | :--- |
 | [`grilling`](grilling/SKILL.md) | **设计树多轮拷问**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：围绕方案按前沿分轮提问、推荐默认答案、自行查事实/决策留人类；已收窄触发并加异步/秘书熔断。 | 通用（双宿主允许自然唤醒） |
-| [`obsidian-vault-conventions`](obsidian-vault-conventions/SKILL.md) | **Obsidian 个人知识库规范**：冷热目录路由、`00_Meta/Bases/` 动态入口（零手动索引与派生日期）、正交极简 Frontmatter 及 Pandoc 兼容相对图片路径。 | 依赖 Obsidian 1.12+ 官方 CLI（搭配 `obsidian-cli` / `obsidian-markdown` / `obsidian-bases`） |
+| [`obsidian-vault-conventions`](obsidian-vault-conventions/SKILL.md) | **Obsidian 个人知识库规范**：冷热目录路由、`00_Meta/Bases/` 动态入口（零手动索引与派生日期）、极简 Frontmatter（含可选 `zotero` 单向外键）及 Pandoc 兼容相对图片路径。 | 依赖 Obsidian 1.12+ 官方 CLI（搭配 `obsidian-cli` / `obsidian-markdown` / `obsidian-bases`） |
 | [`reframe`](reframe/SKILL.md) | **专家术语重构**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：歧义分流、按影响力教授核心专业术语、跨邻近领域类比、核验真实引用并重写问题描述。 | 通用（双宿主显式按需） |
 | [`retro`](retro/SKILL.md) | **会话摩擦复盘**：将原始会话记录视为不可信数据做六维诊断，按“架构 > 门禁 > 行为测试 > 正向散文”阶梯呈报持久改进方案（审批后执行），对接 `repo-bootstrap` `doctor.py --json`。 | 通用（双宿主显式按需） |
 | [`sharpen`](sharpen/SKILL.md) | **提示词深度打磨**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：通过“deeper not bigger”四问逼近一手材料、客观判据与最小原型实测后重写提示词。 | 通用（双宿主显式按需） |
 | [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：复用同一审查子代理会话开展多轮对抗式审查或辩论（默认 ≤3 轮），保持主代理主见并输出共同见解与分歧点。 | 依赖 T3 Code 会话复用能力（也可作为 `t3-secretary` 依赖技能） |
 | [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：一秘书统筹多异构项目经理的异步协作协议，融合 [`bro`](https://github.com/cursor/plugins/tree/main/pstack/skills/bro) 通俗人话汇报、双层 TODO（`~/.agents/skills/t3-secretary/indices/` + 主仓库 `.agents/t3-secretary/`）、6h 定时汇报与产物三分类清理。 | 依赖 T3 Code 线程与定时任务工具（对抗审查场景依赖 [`t3-adversarial`](t3-adversarial/SKILL.md)） |
 | [`visualize`](visualize/SKILL.md) | **可视化表达**：单条按需输出内嵌 HTML 图谱与对比组件；明确要求写入 Obsidian 时按 [`references/obsidian-artifact.md`](visualize/references/obsidian-artifact.md) 对齐 `obsidian-vault-conventions` 导出 Artifact Embed。 | 依赖宿主可视化工具或 Markdown 内嵌 HTML（双宿主显式按需：Codex `$visualize` / Antigravity `/visualize`） |
-| [`zotero-library-conventions`](zotero-library-conventions/SKILL.md) | **AutoResearch Zotero 论文库规范**：五类顶层合集与一文多挂、`role/*` + 可选细粒度 `topic/*` 正交标签、`00_Inbox` 独有护栏及 [`references/note-template.md`](zotero-library-conventions/references/note-template.md) 笔记模板。 | 依赖 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的 `zotero-cli`（建议搭配 Zotero 10+ 本地授权读写） |
+| [`zotero-library-conventions`](zotero-library-conventions/SKILL.md) | **AutoResearch Zotero 论文库规范**：五类顶层合集与一文多挂、`role/*` + 可选细粒度 `topic/*` 正交标签、`00_Inbox` 保旧 Key 护栏及跨 Obsidian `10_Knowledge/` 只读反查。 | 依赖 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的 `zotero-cli`（建议搭配 Zotero 10+ 本地授权读写） |
 
 > 所有 9 个 Skill 均配有 `agents/openai.yaml` 实现 Antigravity / Codex 双宿主一致；改编自开源上游的 `grilling`、`reframe`、`sharpen` 均在各自目录下保留原作者 MIT `LICENSE`，由本仓统一收编避免被上游更新覆盖。各技能的详细规程直接以对应 `SKILL.md` 为唯一事实源。
 

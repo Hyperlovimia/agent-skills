@@ -1,11 +1,11 @@
 ---
 name: zotero-library-conventions
-description: Personal AutoResearch Zotero library layout (5 top-level collections, multi-collection filing), orthogonal role/* and optional topic/* tag rules, Inbox triage guardrails, and reading-note conventions. Use when accessing, searching, filing, tagging, or cleaning the user's Zotero library, or querying Zotero for baselines, benchmarks, or rejected-idea pitfalls. Pair with `zotero-cli`.
+description: Personal AutoResearch Zotero library layout (5 top-level collections, multi-collection filing), orthogonal role/* and optional topic/* tag rules, Inbox triage guardrails, and Obsidian cross-library lookup. Use when accessing, searching, filing, tagging, or cleaning the user's Zotero library, or querying Zotero for baselines, benchmarks, or rejected-idea pitfalls. Pair with `zotero-cli`.
 ---
 
 # Zotero AutoResearch 论文库规范
 
-本技能定义本地 Zotero 论文库的分类架构、正交标签约定与操作护栏，是该库约定的**唯一规范事实源**（库内若保留说明笔记仅作指针，不维护双份镜像）。
+本技能定义本地 Zotero 论文库的分类架构、正交标签约定、操作护栏与跨 Obsidian 联动边界，是该库约定的**唯一规范事实源**（库内不维护双份镜像说明笔记）。
 
 具体读写命令、标签/语义检索语法、分页与破坏性操作确认规则，一律遵循 `zotero-cli`，此处不重复定义。在后台子代理或 `$t3-secretary` 异步任务中，仅当任务明确要求访问 Zotero 时才调用。
 
@@ -21,15 +21,16 @@ description: Personal AutoResearch Zotero library layout (5 top-level collection
 | `03_Ideas_&_Graveyard` | 跨课题选题调研与已否决方向的文献避坑库 |
 | `99_Reference_&_Archive` | 历史结项课题壳子（`Past_Projects`）与仅与文献库强相关的参考资料（`Docs_&_Prompts`） |
 
-### 归类与跨载体边界
+### 归类、三端分工与跨库反查
 - **一文多挂**：跨领域或在研论文同时挂入对应课题夹与领域夹，不复制 PDF。
 - **核心基线不入归档**：仍有引用或对比价值的论文保留在 `02_Knowledge_Base`，不随课题结项埋入 `99_Reference_&_Archive`。
 - **查避坑再开题**：选题或筛选路线前，先检索 `03_Ideas_&_Graveyard` 与 `role/rejected`。
-- **三端分工**：Zotero 只管文献集合与文献级选题避坑；具体项目仓内的实现/实验路线否决留在各仓库 `.agents/notes/rejected/`，通用常青知识与 Prompt 留在 Obsidian `10_Knowledge/`。
+- **三端分工**：Zotero 只管权威元数据、PDF 原文/页级标注、文献合集与 `role/rejected` 文献级避坑，**不在 Zotero 内维护人类阅读笔记或长文本卡片**；人类论文精读、概念推导与跨论文研究复盘留在 Obsidian `10_Knowledge/`；具体科研项目仓内的实现/实验路线否决留在各仓库 `.agents/notes/rejected/`，项目仓引用文献一律用可移植标识（`Author-Year` / `DOI` / `arXiv` / `.bib`），**严禁写入个人本地 Zotero `item_key`**。
+- **跨库反查 Obsidian（按需自由只读）**：在前台研究、解读或对比 Zotero 论文时，允许直接只读反查 Obsidian `10_Knowledge/`（不触碰 `20_Journal/` 与 `90_Archive/`）：优先执行 `obsidian search path=10_Knowledge query="[zotero:<KEY>]" format=json`（多篇目标论文用 `OR` 合并为单次查询）；0 命中时降级为 Zotero `shortTitle` 或去掉 `:` 后的核心标题词（勿传未转义的裸 `:`）。若 `obsidian` CLI 未就绪，直接静默跳过反查，不打断或催促用户启动桌面端；批量清理 `00_Inbox`/打标与后台异步任务默认不触发跨库反查。
 
 ## 2. 正交标签规范
 
-不再手动维护易漂移的阅读进度标签（阅读深浅直接以 Zotero 原生 PDF 标注与笔记事实为准），仅保留与目录正交的两类标签：
+不再手动维护易漂移的阅读进度标签（阅读深浅直接以 Zotero 原生 PDF 标注与 Obsidian 关联笔记为准），仅保留与目录正交的两类标签：
 
 - **`role/*`（核心科研角色，必填其一）**：
   - `role/baseline`：核心方法基线 / 直接对比对象
@@ -46,10 +47,6 @@ description: Personal AutoResearch Zotero library layout (5 top-level collection
 
 清理 `00_Inbox` 时按「查重 → 核校元数据 → 一文多挂分流 → 补 `role/*`（按需补 `topic/*`）」推进，并守住以下本库专有防踩坑红线（常规删除/合并/批量确认见 `zotero-cli`）：
 
-- **合并查重保资产**：合并重复条目时始终保留包含 PDF、标注或笔记更多的条目。
+- **合并查重保资产与旧 Key**：合并重复条目或预印本转正式发表时，优先原地 `edit` 升级元数据，或以已承载 PDF/标注及外部 Obsidian 关联的旧条目作为 `duplicates merge --keeper-key`，避免丢弃旧 `item_key` 导致外部外键失联。
 - **修整本论文集误抓**：Zotero 按 ISBN 常把单篇会议论文误抓为整本论文集（`itemType=book`、无作者、上万页），发现后务必**原地 `edit` 修正**以保住子附件和标注，不要删重导。
 - **禁直改数据库**：严禁绕过 Zotero API 直接用 SQL 修改 `zotero.sqlite`。
-
-## 4. 结构化卡片与避坑笔记
-
-需要为关键论文写 AutoResearch 卡片笔记，或在 `03_Ideas_&_Graveyard` 下记录已否决方向避坑复盘时，按需读取 [`references/note-template.md`](references/note-template.md)。
