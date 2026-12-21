@@ -8,7 +8,7 @@
 
 1. **提取协作参数**：记录**任务代号**、**秘书线程 `threadId`**、**单项目 `TODO.md` 绝对路径**、核心目标、硬性约束与验收标准。
 2. **环境初始化与接管 `TODO.md`**：
-   - 如需隔离开发，按自身 `AGENTS.md` 自主初始化 worktree 与任务分支；单项目 `TODO.md` 始终按主仓库绝对路径读写（不放入 worktree），严禁 `git add -f .agents/t3-secretary/` 或改动受跟踪的 `.gitignore`。
+   - 先用 `t3_worktree_status` 检查当前是否已处秘书分配的独立 worktree（已有则直接沿用）；否则按自身 `AGENTS.md` 决定原位开发或原生隔离（若需将当前主仓线程迁移至独立 worktree，须先完成下方 `TODO.md` 接管与 6 小时定时任务创建，再于本轮最后一步带显式目标基线调用 `t3_worktree_handoff`）。单项目 `TODO.md` 始终按主仓库绝对路径读写（不放入 worktree），严禁 `git add -f .agents/t3-secretary/` 或改动受跟踪的 `.gitignore`。
    - 读取 `TODO.md`，原地将状态改为 `进行中`、刷新 `当前进展快照` 并补全 `执行拆解与进展`。
 3. **创建绑定自身的 6 小时重复回报 Scheduled Task**：
    - 若本线程针对当前活跃任务已有有效的 6 小时秘书汇报任务，直接沿用；否则立即调用 `schedule_task`：
