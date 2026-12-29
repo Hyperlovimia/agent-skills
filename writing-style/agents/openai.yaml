@@ -1,0 +1,3 @@
+interface:
+  display_name: "文风检查"
+  short_description: "交付文稿前，由不继承主对话上下文的子代理检查并润色文件"
