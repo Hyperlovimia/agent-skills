@@ -16,7 +16,7 @@
 | [`t3-adversarial`](t3-adversarial/SKILL.md) | **T3 Code 集思广益**：复用同一审查子代理会话开展多轮对抗式审查或辩论（默认 ≤3 轮），保持主代理主见并输出共同见解与分歧点。 | 依赖 T3 Code 会话复用能力（也可作为 `t3-secretary` 依赖技能） |
 | [`t3-secretary`](t3-secretary/SKILL.md) | **T3 Code 秘书模式**：一秘书统筹多异构项目经理的异步协作协议，融合 [`bro`](https://github.com/cursor/plugins/tree/main/pstack/skills/bro) 通俗人话汇报、双层 TODO（`~/.agents/skills/t3-secretary/indices/` + 主仓库 `.agents/t3-secretary/`）、6h 定时汇报与产物三分类清理。 | 依赖 T3 Code 线程与定时任务工具（对抗审查场景依赖 [`t3-adversarial`](t3-adversarial/SKILL.md)） |
 | [`visualize`](visualize/SKILL.md) | **可视化表达**：单条按需输出内嵌 HTML 图谱与对比组件；明确要求写入 Obsidian 时按 [`references/obsidian-artifact.md`](visualize/references/obsidian-artifact.md) 对齐 `obsidian-vault-conventions` 导出 Artifact Embed。 | 依赖宿主可视化工具或 Markdown 内嵌 HTML（双宿主显式按需：Codex `$visualize` / Antigravity `/visualize`） |
-| [`writing-style`](writing-style/SKILL.md) | **文风检查**。交付供人阅读的文件前，由不继承主对话上下文的子代理检查并润色。 | 依赖 `shuorenhua` 和支持独立上下文的子代理 |
+| [`writing-style`](writing-style/SKILL.md) | **文风检查**。结合 `shuorenhua` 和选定的附加规范，一次完成润色。用户可指定附加规范，未指定时由技能选用与文稿用途高度匹配的规范。 | 支持隐式触发。使用本仓全局提示词时，主对话默认将文风检查交给独立子代理。 |
 | [`zotero-library-conventions`](zotero-library-conventions/SKILL.md) | **AutoResearch Zotero 论文库规范**：五类顶层合集与一文多挂、`role/*` + 可选细粒度 `topic/*` 正交标签、`00_Inbox` 保旧 Key 护栏及跨 Obsidian `10_Knowledge/` 只读反查。 | 依赖 [`54yyyu/zotero-mcp`](https://github.com/54yyyu/zotero-mcp) 的 `zotero-cli`（建议搭配 Zotero 10+ 本地授权读写） |
 
 > 每个 Skill 均配有 `agents/openai.yaml`，以保持 Antigravity 和 Codex 的触发方式一致。`grilling`、`reframe` 和 `sharpen` 均改编自开源项目，各自的目录中保留了原作者的 MIT `LICENSE`。为避免上游更新覆盖本地改动，这三个 Skill 由本仓库统一维护。各技能的详细规程只以对应的 `SKILL.md` 为准。
