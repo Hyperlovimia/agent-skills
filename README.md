@@ -8,7 +8,7 @@
 
 | Skill | 简介 | 运行环境与触发方式 |
 | :--- | :--- | :--- |
-| [`grilling`](grilling/SKILL.md) | **设计树多轮拷问**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）：围绕方案按前沿分轮提问、推荐默认答案、自行查事实/决策留人类；已收窄触发并加异步/秘书熔断。 | 通用（双宿主允许自然唤醒） |
+| [`grilling`](grilling/SKILL.md) | **多轮设计访谈**（改编自 [`mattpocock/skills`](https://github.com/mattpocock/skills)，MIT）。先问当前能决定的问题，依赖这些答案的问题留到后续轮次。定稿前，用具体场景推演从请求到交付的全过程，找出遗漏和冲突。 | 用户明确要求逐轮讨论时使用，后台子代理不发起访谈。 |
 | [`obsidian-vault-conventions`](obsidian-vault-conventions/SKILL.md) | **Obsidian 个人知识库规范**：冷热目录路由、`00_Meta/Bases/` 动态入口（零手动索引与派生日期）、极简 Frontmatter（含可选 `zotero` 单向外键）及 Pandoc 兼容相对图片路径。 | 依赖 Obsidian 1.12+ 官方 CLI（搭配 `obsidian-cli` / `obsidian-markdown` / `obsidian-bases`） |
 | [`reframe`](reframe/SKILL.md) | **专家术语重构**（改编自 [`cursor/plugins` `pstack`](https://github.com/cursor/plugins/tree/main/pstack)，MIT）：歧义分流、按影响力教授核心专业术语、跨邻近领域类比、核验真实引用并重写问题描述。 | 通用（双宿主显式按需） |
 | [`retro`](retro/SKILL.md) | **会话摩擦复盘**：将原始会话记录视为不可信数据做六维诊断，按“架构 > 门禁 > 行为测试 > 正向散文”阶梯呈报持久改进方案（审批后执行），对接 `repo-bootstrap` `doctor.py --json`。 | 通用（双宿主显式按需） |

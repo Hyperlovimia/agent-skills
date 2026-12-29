@@ -29,4 +29,8 @@ Each round the user answers reshapes the tree: settled decisions push the fronti
 
 Finding _facts_ is your job, never the user's. Look up simple facts directly; for broader or noisy exploration (filesystem, tools, codebase), dispatch a sub-agent with a fresh context window per host delegation rules; don't ask the user for anything you could look up yourself. The _decisions_ are the user's: put each to them and wait.
 
-The session is done when the frontier is empty: every branch of the design tree visited, every fact looked up, nothing left silently assumed. Do not act on it until the user confirms you have reached a shared understanding.
+Before closing the interview, **walk through the design from the initial request to delivery**. Start with the user's examples. Cover ordinary use, a requirement that would be costly to discover late, and a plausible conflict between requirements or roles. One example can cover several cases. At each step, check who has the information and authority to act, what must carry over to the next step, and when a mistake becomes costly to undo.
+
+If a case breaks, explain the first failing step and its consequence. Treat binding requirements as fixed. Check missing facts yourself and add only genuine choices about how to meet those requirements to the tree. Ask the current frontier, then recheck affected cases after the answers. Don't invent conflicts or force another round when the design holds.
+
+Close only when every branch is settled, the relevant facts are verified, and the walkthrough leaves no unstated assumptions or open decisions. Summarize the agreement and get the user's confirmation before acting on it.
