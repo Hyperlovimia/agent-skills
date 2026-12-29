@@ -1,3 +1,3 @@
 interface:
-  display_name: "写作与润色"
-  short_description: "写作前选定规范，交付前按同一套规范复核内容和结构并润色"
+  display_name: "写作与文档处理"
+  short_description: "按用途选择规范，起草、复核和润色文稿，处理并检查 Word 排版"

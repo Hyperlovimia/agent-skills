@@ -200,8 +200,9 @@ def select_targets(
 
 
 def main() -> int:
-    if hasattr(sys.stdout, "reconfigure"):
-        sys.stdout.reconfigure(encoding="utf-8")
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors=stream.errors)
 
     parser = argparse.ArgumentParser(description="列出或清理 t3-secretary 秘书私有 TODO 索引文件。")
     parser.add_argument("--indices-dir", help="自定义索引目录（默认 ~/.agents/skills/t3-secretary/indices）")

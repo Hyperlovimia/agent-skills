@@ -124,14 +124,14 @@ class CleanupIndicesTests(unittest.TestCase):
             for other in ("fresh-done", "active-stale-fm", "star-todo", "old-active"):
                 self.assertNotIn(other, dry.stdout)
 
-            # --older-than <= 0 rejected with rc=2
+            # CLI diagnostics must stay UTF-8 even when Windows pipes default to GBK.
             r0 = subprocess.run(
                 [sys.executable, "-B", str(CLEANUP_SCRIPT), "--indices-dir", str(d), "--older-than", "0"],
                 capture_output=True,
-                text=True,
-                encoding="utf-8",
+                env={**os.environ, "PYTHONIOENCODING": "gbk"},
             )
             self.assertEqual(r0.returncode, 2)
+            self.assertIn("--older-than 必须大于 0", r0.stderr.decode("utf-8"))
 
             # --all mixed with filter rejected with rc=2
             rmix = subprocess.run(
@@ -141,6 +141,7 @@ class CleanupIndicesTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(rmix.returncode, 2)
+            self.assertIn("不可与", rmix.stderr)
 
             # Non-TTY deletion hitting active index without --yes must fail cleanly with rc=1
             ract = subprocess.run(
@@ -151,6 +152,7 @@ class CleanupIndicesTests(unittest.TestCase):
                 encoding="utf-8",
             )
             self.assertEqual(ract.returncode, 1)
+            self.assertIn("非交互环境", ract.stderr)
             self.assertNotIn("Traceback", ract.stderr)
             self.assertTrue(f5.exists())
 
